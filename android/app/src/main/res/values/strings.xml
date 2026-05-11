@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">OfflineUPI</string>
+    <string name="title_activity_main">OfflineUPI</string>
+    <string name="package_name">com.offlineupi.app</string>
+    <string name="custom_url_scheme">com.offlineupi.app</string>
+    <string name="accessibility_service_description">OfflineUPI uses this service to automate USSD *99# payment menus. It reads the USSD dialog text and automatically navigates payment steps. Your UPI PIN is never captured or stored — you enter it directly on the USSD screen.</string>
+</resources>
