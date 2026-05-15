@@ -37,7 +37,7 @@ export default function ProcessingScreen() {
       } catch {
         // Plugin not available
       }
-    }, 1500);
+    }, 500);
 
     // 90 second timeout
     timeoutRef.current = setTimeout(() => {
@@ -106,8 +106,8 @@ export default function ProcessingScreen() {
         ) : (
           <div style={{
             width: 48, height: 48, margin: '0 auto',
-            border: '3px solid var(--border-color-light)',
-            borderTopColor: 'var(--accent-blue)',
+            border: '3px solid #e5e7eb',
+            borderTopColor: 'var(--accent-saffron, #f97316)',
             borderRadius: '50%',
           }} className="animate-spin" />
         )}
@@ -135,7 +135,7 @@ export default function ProcessingScreen() {
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
             <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>UPI ID</span>
-            <span style={{ fontSize: 12, fontFamily: 'monospace', color: 'var(--accent-blue)' }}>{currentPayment.vpa}</span>
+            <span style={{ fontSize: 12, fontFamily: 'monospace', color: 'var(--accent-saffron)' }}>{currentPayment.vpa}</span>
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
             <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>Amount</span>
@@ -159,8 +159,8 @@ export default function ProcessingScreen() {
                 width: 18, height: 18, borderRadius: '50%', flexShrink: 0,
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 fontSize: 9, fontWeight: 700, color: '#fff',
-                background: done ? 'var(--success)' : active ? 'var(--accent-blue)' : 'var(--bg-card)',
-                border: active ? '2px solid var(--accent-blue-light)' : '1px solid var(--border-color)',
+                background: done ? 'var(--success)' : active ? 'var(--accent-saffron, #f97316)' : 'var(--bg-secondary)',
+                border: active ? '2px solid var(--accent-saffron, #f97316)' : '1px solid var(--border-color)',
               }}>
                 {done ? '✓' : i + 1}
               </div>

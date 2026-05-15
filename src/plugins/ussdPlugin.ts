@@ -54,6 +54,12 @@ export interface USSDPluginInterface {
   requestCallPermission(): Promise<{ granted: boolean }>;
 
   /**
+   * Resets the USSD automation state back to IDLE.
+   * Call this before starting a new transaction to clear stale state.
+   */
+  resetState(): Promise<void>;
+
+  /**
    * Listen for USSD state change events from the AccessibilityService.
    */
   addListener(

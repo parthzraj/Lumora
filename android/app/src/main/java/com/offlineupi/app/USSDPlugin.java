@@ -75,7 +75,7 @@ public class USSDPlugin extends Plugin {
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             getContext().startActivity(intent);
 
-            // Bring the app back to the foreground after a short delay.
+            // Bring the app back to the foreground quickly.
             // The AccessibilityService continues working on the USSD dialog
             // in the background using getWindows().
             new Handler(Looper.getMainLooper()).postDelayed(() -> {
@@ -88,7 +88,7 @@ public class USSDPlugin extends Plugin {
                     );
                     getContext().startActivity(bringBack);
                 } catch (Exception ignored) {}
-            }, 1500);
+            }, 600);
 
             JSObject ret = new JSObject();
             ret.put("success", true);
@@ -111,6 +111,21 @@ public class USSDPlugin extends Plugin {
         ret.put("state", state);
         ret.put("message", message);
         call.resolve(ret);
+    }
+
+    /**
+     * Resets the USSD state back to IDLE.
+     * Must be called before starting a new transaction to clear stale state.
+     */
+    @PluginMethod()
+    public void resetState(PluginCall call) {
+        SharedPreferences prefs = getContext().getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        prefs.edit()
+            .putString("state", "IDLE")
+            .putString("message", "")
+            .putBoolean("active", false)
+            .apply();
+        call.resolve();
     }
 
     /**

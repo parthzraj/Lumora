@@ -26,7 +26,7 @@ export default function AmountInputScreen() {
     <div className="screen">
       <div style={{ marginBottom: 20 }}>
         <button onClick={() => setScreen('scanner')} style={{
-          background: 'none', border: 'none', color: 'var(--accent-blue)',
+          background: 'none', border: 'none', color: 'var(--accent-saffron)',
           fontSize: 13, cursor: 'pointer', fontFamily: 'Inter', padding: 0, marginBottom: 12,
         }}>Back</button>
         <h1 style={{ fontSize: 18, fontWeight: 700 }}>Enter Amount</h1>
@@ -36,7 +36,7 @@ export default function AmountInputScreen() {
       <div className="card" style={{ marginBottom: 20 }}>
         <p style={{ fontSize: 10, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 4 }}>Paying to</p>
         <p style={{ fontSize: 16, fontWeight: 700 }}>{currentPayment.payeeName || 'Merchant'}</p>
-        <p style={{ fontSize: 12, color: 'var(--accent-blue)', fontFamily: 'monospace', marginTop: 3 }}>{currentPayment.vpa}</p>
+        <p style={{ fontSize: 12, color: 'var(--accent-saffron)', fontFamily: 'monospace', marginTop: 3 }}>{currentPayment.vpa}</p>
       </div>
 
       {/* Amount */}
@@ -52,9 +52,9 @@ export default function AmountInputScreen() {
         {quick.map(q => (
           <button key={q} onClick={() => { setAmount(q); setError(''); }} style={{
             padding: '9px', borderRadius: 'var(--radius-sm)',
-            border: `1px solid ${amount === q ? 'var(--accent-blue)' : 'var(--border-color-light)'}`,
-            background: amount === q ? 'rgba(79,125,249,0.1)' : 'var(--bg-secondary)',
-            color: amount === q ? 'var(--accent-blue-light)' : 'var(--text-secondary)',
+            border: `1px solid ${amount === q ? 'var(--accent-saffron)' : 'var(--border-color-light)'}`,
+            background: amount === q ? 'rgba(249,115,22,0.08)' : 'var(--bg-secondary)',
+            color: amount === q ? 'var(--accent-saffron)' : 'var(--text-secondary)',
             cursor: 'pointer', fontFamily: 'Inter', fontSize: 13, fontWeight: 600,
           }}>₹{q}</button>
         ))}

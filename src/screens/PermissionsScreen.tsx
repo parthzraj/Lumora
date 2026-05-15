@@ -60,7 +60,7 @@ export default function PermissionsScreen() {
       <div style={{ marginBottom: 20 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
           <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>Progress</span>
-          <span style={{ fontSize: 12, fontWeight: 600, color: allGranted ? 'var(--success)' : 'var(--accent-blue)' }}>
+          <span style={{ fontSize: 12, fontWeight: 600, color: allGranted ? 'var(--success)' : 'var(--accent-saffron)' }}>
             {granted}/3
           </span>
         </div>

@@ -9,7 +9,7 @@ const BANKS = [
   { id: 'UNION', name: 'Union Bank of India' }, { id: 'INDUSIND', name: 'IndusInd Bank' },
   { id: 'YES', name: 'YES Bank' }, { id: 'IDBI', name: 'IDBI Bank' },
   { id: 'BOI', name: 'Bank of India' }, { id: 'FEDERAL', name: 'Federal Bank' },
-  { id: 'IOB', name: 'Indian Overseas Bank' },
+  { id: 'IOB', name: 'Indian Overseas Bank' }, { id: 'INDIANBANK', name: 'Indian Bank' },
 ];
 
 export default function SetupScreen() {
@@ -66,9 +66,9 @@ export default function SetupScreen() {
             {[0, 1].map((s) => (
               <button key={s} onClick={() => setSim(s)} style={{
                 flex: 1, padding: '12px', borderRadius: 'var(--radius-md)',
-                border: `2px solid ${sim === s ? 'var(--accent-blue)' : 'var(--border-color-light)'}`,
-                background: sim === s ? 'rgba(79,125,249,0.1)' : 'var(--bg-secondary)',
-                color: sim === s ? 'var(--accent-blue-light)' : 'var(--text-secondary)',
+                border: `2px solid ${sim === s ? 'var(--accent-saffron)' : 'var(--border-color-light)'}`,
+                background: sim === s ? 'rgba(249,115,22,0.08)' : 'var(--bg-secondary)',
+                color: sim === s ? 'var(--accent-saffron)' : 'var(--text-secondary)',
                 cursor: 'pointer', fontFamily: 'Inter', fontSize: 14, fontWeight: 600,
               }}>SIM {s + 1}</button>
             ))}

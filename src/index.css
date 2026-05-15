@@ -1,31 +1,32 @@
-@import "tailwindcss";
-
 /* ===== Google Font Import ===== */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
 
-/* ===== CSS Custom Properties ===== */
+/* ===== CSS Custom Properties — Light Theme ===== */
 :root {
-  --bg-primary: #0a0a0f;
-  --bg-secondary: #12121a;
-  --bg-card: #1a1a2e;
-  --bg-card-hover: #1f1f35;
-  --accent-blue: #4f7df9;
-  --accent-blue-light: #6b93ff;
+  --bg-primary: #ffffff;
+  --bg-secondary: #f5f6fa;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f9f9fc;
+  --accent-blue: #2563eb;
+  --accent-blue-light: #3b82f6;
   --accent-purple: #7c3aed;
-  --accent-gradient: linear-gradient(135deg, #4f7df9 0%, #7c3aed 100%);
-  --accent-gradient-hover: linear-gradient(135deg, #6b93ff 0%, #8b5cf6 100%);
-  --text-primary: #f0f0f5;
-  --text-secondary: #9ca3af;
-  --text-muted: #6b7280;
-  --success: #10b981;
-  --success-bg: rgba(16, 185, 129, 0.1);
-  --danger: #ef4444;
-  --danger-bg: rgba(239, 68, 68, 0.1);
-  --warning: #f59e0b;
-  --border-color: rgba(255, 255, 255, 0.08);
-  --border-color-light: rgba(255, 255, 255, 0.15);
-  --glow-blue: 0 0 30px rgba(79, 125, 249, 0.3);
-  --glow-purple: 0 0 30px rgba(124, 58, 237, 0.3);
+  --accent-saffron: #f97316;
+  --accent-gradient: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+  --accent-gradient-hover: linear-gradient(135deg, #fb923c 0%, #f97316 100%);
+  --text-primary: #1a1a2e;
+  --text-secondary: #4b5563;
+  --text-muted: #9ca3af;
+  --success: #059669;
+  --success-bg: rgba(5, 150, 105, 0.08);
+  --danger: #dc2626;
+  --danger-bg: rgba(220, 38, 38, 0.06);
+  --warning: #d97706;
+  --border-color: rgba(0, 0, 0, 0.06);
+  --border-color-light: rgba(0, 0, 0, 0.10);
+  --glow-blue: 0 4px 20px rgba(249, 115, 22, 0.20);
+  --glow-purple: 0 4px 20px rgba(124, 58, 237, 0.15);
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.03);
+  --shadow-card-hover: 0 2px 8px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.05);
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
@@ -62,7 +63,7 @@ body {
 /* ===== Scrollbar ===== */
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--border-color-light); border-radius: 4px; }
+::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.12); border-radius: 4px; }
 
 /* ===== Animations ===== */
 @keyframes fadeIn {
@@ -81,8 +82,8 @@ body {
 }
 
 @keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 20px rgba(79, 125, 249, 0.2); }
-  50% { box-shadow: 0 0 40px rgba(79, 125, 249, 0.4), 0 0 60px rgba(124, 58, 237, 0.2); }
+  0%, 100% { box-shadow: 0 4px 16px rgba(249, 115, 22, 0.15); }
+  50% { box-shadow: 0 4px 32px rgba(249, 115, 22, 0.30), 0 0 48px rgba(234, 88, 12, 0.12); }
 }
 
 @keyframes spin {
@@ -129,12 +130,12 @@ body {
 }
 
 .animate-shimmer {
-  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.05) 50%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.02) 50%, transparent 100%);
   background-size: 200% 100%;
   animation: shimmer 2s infinite;
 }
 
-/* ===== Screen Container ===== */
+/* ===== Indian Doodle Background ===== */
 .screen {
   display: flex;
   flex-direction: column;
@@ -144,6 +145,30 @@ body {
   padding: 20px;
   padding-top: max(20px, env(safe-area-inset-top));
   padding-bottom: max(20px, env(safe-area-inset-bottom));
+  position: relative;
+  background-color: var(--bg-primary);
+}
+
+/* Indian doodle pattern overlay */
+.screen::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Cg fill='none' stroke='%23f97316' stroke-width='1.2'%3E%3C!-- Paisley 1 --%3E%3Cpath d='M50 80 C50 40 80 20 100 40 C120 60 100 100 70 100 C55 100 50 90 50 80Z'/%3E%3Ccircle cx='75' cy='65' r='5'/%3E%3Ccircle cx='85' cy='55' r='3'/%3E%3Ccircle cx='90' cy='70' r='2'/%3E%3C!-- Lotus --%3E%3Cpath d='M200 50 C200 30 210 20 215 30 C220 40 215 50 200 50Z'/%3E%3Cpath d='M200 50 C200 30 190 20 185 30 C180 40 185 50 200 50Z'/%3E%3Cpath d='M200 50 C210 35 225 30 225 40 C225 50 215 55 200 50Z'/%3E%3Cpath d='M200 50 C190 35 175 30 175 40 C175 50 185 55 200 50Z'/%3E%3Cpath d='M200 50 C215 45 230 45 228 52 C226 58 215 58 200 50Z'/%3E%3Cpath d='M200 50 C185 45 170 45 172 52 C174 58 185 58 200 50Z'/%3E%3Cline x1='200' y1='50' x2='200' y2='70'/%3E%3C!-- Diya (oil lamp) --%3E%3Cellipse cx='320' cy='85' rx='18' ry='8'/%3E%3Cpath d='M302 85 C305 70 310 60 320 55 C330 60 335 70 338 85'/%3E%3Cpath d='M320 55 C318 45 320 35 320 30'/%3E%3Cpath d='M316 33 C318 28 322 28 324 33 C322 36 318 36 316 33Z'/%3E%3C!-- Rangoli dots pattern --%3E%3Ccircle cx='60' cy='200' r='3'/%3E%3Ccircle cx='80' cy='200' r='2'/%3E%3Ccircle cx='70' cy='185' r='2'/%3E%3Ccircle cx='70' cy='215' r='2'/%3E%3Ccircle cx='50' cy='190' r='1.5'/%3E%3Ccircle cx='90' cy='190' r='1.5'/%3E%3Ccircle cx='50' cy='210' r='1.5'/%3E%3Ccircle cx='90' cy='210' r='1.5'/%3E%3C!-- Mango motif (Keri/Ambi) --%3E%3Cpath d='M200 180 C200 160 220 150 230 165 C240 180 225 200 205 200 C195 200 200 190 200 180Z'/%3E%3Cpath d='M210 175 C215 170 220 172 218 178'/%3E%3Ccircle cx='212' cy='185' r='2'/%3E%3C!-- Om-inspired swirl --%3E%3Cpath d='M330 200 C345 190 355 200 350 212 C345 224 325 224 320 212 C315 200 325 190 340 195'/%3E%3Cpath d='M340 195 C345 195 348 200 345 205'/%3E%3Ccircle cx='335' cy='188' r='2'/%3E%3C!-- Paisley 2 (smaller, rotated) --%3E%3Cpath d='M100 300 C100 275 120 265 130 278 C140 290 125 310 108 310 C98 310 100 305 100 300Z'/%3E%3Ccircle cx='112' cy='290' r='4'/%3E%3Ccircle cx='118' cy='282' r='2'/%3E%3C!-- Star/Rangoli burst --%3E%3Cpath d='M220 310 L225 295 L230 310 L245 305 L235 315 L245 325 L230 320 L225 335 L220 320 L205 325 L215 315 L205 305Z'/%3E%3Ccircle cx='225' cy='312' r='4'/%3E%3C!-- Diya 2 --%3E%3Cellipse cx='350' cy='330' rx='14' ry='6'/%3E%3Cpath d='M336 330 C338 318 343 310 350 306 C357 310 362 318 364 330'/%3E%3Cpath d='M350 306 C348 298 350 290 350 286'/%3E%3Cpath d='M347 289 C348 285 352 285 353 289 C352 291 348 291 347 289Z'/%3E%3C!-- Small lotus --%3E%3Cpath d='M60 360 C60 348 66 343 68 348 C70 353 68 360 60 360Z'/%3E%3Cpath d='M60 360 C60 348 54 343 52 348 C50 353 52 360 60 360Z'/%3E%3Cpath d='M60 360 C66 350 73 348 73 353 C73 358 68 360 60 360Z'/%3E%3Cpath d='M60 360 C54 350 47 348 47 353 C47 358 52 360 60 360Z'/%3E%3Cline x1='60' y1='360' x2='60' y2='375'/%3E%3C!-- Dot chain border accent --%3E%3Ccircle cx='140' cy='140' r='2'/%3E%3Ccircle cx='155' cy='135' r='1.5'/%3E%3Ccircle cx='170' cy='132' r='2'/%3E%3Ccircle cx='185' cy='135' r='1.5'/%3E%3Ccircle cx='260' cy='135' r='2'/%3E%3Ccircle cx='275' cy='132' r='1.5'/%3E%3Ccircle cx='290' cy='135' r='2'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 400px 400px;
+}
+
+/* Ensure screen content sits above the doodle layer */
+.screen > * {
+  position: relative;
+  z-index: 1;
 }
 
 /* ===== Card ===== */
@@ -152,10 +177,12 @@ body {
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   padding: 20px;
+  box-shadow: var(--shadow-card);
   transition: all 0.3s ease;
 }
 
 .card:hover {
+  box-shadow: var(--shadow-card-hover);
   border-color: var(--border-color-light);
 }
 
@@ -174,6 +201,7 @@ body {
   transition: all 0.3s ease;
   position: relative;
   overflow: hidden;
+  box-shadow: 0 2px 8px rgba(249, 115, 22, 0.25);
 }
 
 .btn-primary:hover:not(:disabled) {
@@ -196,7 +224,7 @@ body {
   padding: 14px 24px;
   border: 1px solid var(--border-color-light);
   border-radius: var(--radius-md);
-  background: transparent;
+  background: var(--bg-secondary);
   color: var(--text-primary);
   font-family: 'Inter', sans-serif;
   font-size: 15px;
@@ -206,8 +234,8 @@ body {
 }
 
 .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: var(--accent-blue);
+  background: var(--bg-card-hover);
+  border-color: var(--accent-saffron);
 }
 
 /* ===== Input ===== */
@@ -225,8 +253,9 @@ body {
 }
 
 .input-field:focus {
-  border-color: var(--accent-blue);
-  box-shadow: 0 0 0 3px rgba(79, 125, 249, 0.15);
+  border-color: var(--accent-saffron);
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.10);
+  background: #fff;
 }
 
 .input-field::placeholder {
@@ -247,14 +276,15 @@ body {
   outline: none;
   appearance: none;
   cursor: pointer;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%239ca3af' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%234b5563' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 16px center;
 }
 
 .select-field:focus {
-  border-color: var(--accent-blue);
-  box-shadow: 0 0 0 3px rgba(79, 125, 249, 0.15);
+  border-color: var(--accent-saffron);
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.10);
+  background-color: #fff;
 }
 
 /* ===== Progress Bar ===== */
@@ -287,19 +317,19 @@ body {
 .badge-success {
   background: var(--success-bg);
   color: var(--success);
-  border: 1px solid rgba(16, 185, 129, 0.2);
+  border: 1px solid rgba(5, 150, 105, 0.15);
 }
 
 .badge-danger {
   background: var(--danger-bg);
   color: var(--danger);
-  border: 1px solid rgba(239, 68, 68, 0.2);
+  border: 1px solid rgba(220, 38, 38, 0.15);
 }
 
 .badge-warning {
-  background: rgba(245, 158, 11, 0.1);
+  background: rgba(217, 119, 6, 0.08);
   color: var(--warning);
-  border: 1px solid rgba(245, 158, 11, 0.2);
+  border: 1px solid rgba(217, 119, 6, 0.15);
 }
 
 /* ===== Stagger children ===== */

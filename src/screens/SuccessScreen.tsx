@@ -34,7 +34,7 @@ export default function SuccessScreen() {
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
               <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>UPI ID</span>
-              <span style={{ fontSize: 11, fontFamily: 'monospace', color: 'var(--accent-blue)' }}>{currentPayment.vpa}</span>
+              <span style={{ fontSize: 11, fontFamily: 'monospace', color: 'var(--accent-saffron)' }}>{currentPayment.vpa}</span>
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
               <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>Via</span>

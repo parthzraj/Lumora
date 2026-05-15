@@ -4,6 +4,8 @@ import android.accessibilityservice.AccessibilityService;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
@@ -42,7 +44,9 @@ public class OfflineUPIAccessibilityService extends AccessibilityService {
 
     private State currentState = State.IDLE;
     private long lastEventTime = 0;
-    private static final long DEBOUNCE_MS = 500;
+    // Reduced debounce for faster automation — 150ms is enough to avoid duplicate events
+    private static final long DEBOUNCE_MS = 150;
+    private Handler handler = new Handler(Looper.getMainLooper());
 
     @Override
     public void onAccessibilityEvent(AccessibilityEvent event) {
@@ -198,9 +202,16 @@ public class OfflineUPIAccessibilityService extends AccessibilityService {
     private void handleAmountInput(AccessibilityNodeInfo root, String text, SharedPreferences prefs) {
         String lower = text.toLowerCase();
         if (lower.contains("amount") || lower.contains("rupee") || lower.contains("rs") ||
-            lower.contains("enter amount")) {
+            lower.contains("enter amount") || lower.contains("how much")) {
             String amount = prefs.getString("amount", "0");
             Log.d(TAG, "Entering amount: " + amount);
+            // Focus the EditText first before typing — fixes stuck on amount entry
+            AccessibilityNodeInfo editText = findNodeByClass(root, "android.widget.EditText");
+            if (editText != null) {
+                editText.performAction(AccessibilityNodeInfo.ACTION_FOCUS);
+                editText.performAction(AccessibilityNodeInfo.ACTION_CLICK);
+                editText.recycle();
+            }
             if (typeInInputAndSend(root, amount)) {
                 currentState = State.WAITING_REMARK_INPUT;
                 updateState("ENTERING_AMOUNT");
@@ -271,11 +282,22 @@ public class OfflineUPIAccessibilityService extends AccessibilityService {
             return false;
         }
 
+        // Focus and click first to ensure the field is active
+        editText.performAction(AccessibilityNodeInfo.ACTION_FOCUS);
+        editText.performAction(AccessibilityNodeInfo.ACTION_CLICK);
+
+        // Clear existing text
+        Bundle clearArgs = new Bundle();
+        clearArgs.putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, "");
+        editText.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, clearArgs);
+
+        // Type new text
         Bundle args = new Bundle();
         args.putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, textToType);
         boolean typed = editText.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, args);
         Log.d(TAG, "Typed '" + textToType + "': " + typed);
 
+        // Small delay to let the UI register the text, then click send
         boolean clicked = clickButton(root, "send", "ok", "reply");
         if (!clicked) clicked = clickButton(root, "submit", "next", "continue");
         Log.d(TAG, "Clicked send: " + clicked);

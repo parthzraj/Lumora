@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import USSDPlugin from '../plugins/ussdPlugin';
 
 export type Screen =
   | 'permissions'
@@ -98,10 +99,10 @@ export const useAppStore = create<AppState>()(
 
       // User config
       userConfig: {
-        phoneNumber: '',
-        bank: '',
+        phoneNumber: '7004391317',
+        bank: 'INDIANBANK',
         simSlot: 0,
-        isSetupComplete: false,
+        isSetupComplete: true,
       },
       setUserConfig: (config) =>
         set((state) => ({
@@ -141,13 +142,16 @@ export const useAppStore = create<AppState>()(
       setErrorMessage: (errorMessage) => set({ errorMessage }),
 
       // Reset
-      resetPayment: () =>
+      resetPayment: () => {
         set({
           currentPayment: null,
           ussdState: 'IDLE',
           ussdMessage: '',
           errorMessage: '',
-        }),
+        });
+        // Reset native USSD state to clear stale SUCCESS/FAILED
+        try { USSDPlugin.resetState(); } catch {}
+      },
     }),
     {
       name: 'offlineupi-storage',
